@@ -2,69 +2,34 @@
 import Link from "next/link";
 import { Zap, ArrowRight, Lock, Mail, User, Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import React, { useState } from "react";
+import { HandleRegistration } from "@/lib/api/auth";
+import { useRouter } from "next/navigation";
+import { getDefaultDashboard } from "@/lib/helper/clientRoutes";
+
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [feedback, setFeedback] = useState<{
-    type: "error" | "success";
-    message: string;
-  } | null>(null);
-
-  // Registration handling function sending request to the backend//
-  async function HandleRegistration(e: React.SubmitEvent<HTMLFormElement>) {
+  const router = useRouter();
+ 
+  //Function to handle user registration
+  async function HandleRegistrationOnSubmit(e: React.SubmitEvent<HTMLFormElement>){
     e.preventDefault();
-    setFeedback(null);
+    const form = new FormData(e.currentTarget);
 
-    const form = e.currentTarget;
-    const formData = new FormData(form);
+    const data = {
+      name : form.get("name"),
+      email: form.get("email"),
+      password: form.get("password"),
+      confirmPassword:form.get("confirm-password")
+    };
 
-    if (formData.get("password") !== formData.get("confirm-password")) {
-      setFeedback({
-        type: "error",
-        message: "Passwords didn't matched..",
-      });
-      return;
-    }
-
-    try {
-      const response = await fetch("/api/Auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          password: formData.get("password"),
-          confirmPassword: formData.get("confirm-password"),
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setFeedback({
-          type: "error",
-          message: data.message || "Something went wrong. Please try again.",
-        });
-        console.log(data.message);
-        return;
-      }
-
-      setFeedback({
-        type: "success",
-        message: data.message || "Account created successfully.",
-      });
-      form.reset();
-      console.log(data);
-    } catch (error) {
-      setFeedback({
-        type: "error",
-        message: "Network error. Please try again.",
-      });
-      console.log(error);
-    }
+    const userData = await HandleRegistration(data);
+    const routerPath = getDefaultDashboard(userData.role);
+    router.push(routerPath);
   }
+
 
   return (
     <div className="min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-12 bg-zinc-950 text-zinc-100">
@@ -131,20 +96,7 @@ export default function RegisterPage() {
         </div>
 
         {/* Registration Form */}
-        <form className="space-y-4" onSubmit={HandleRegistration}>
-          {feedback && (
-            <div
-              role="alert"
-              className={`px-4 py-2.5 rounded-xl text-xs font-medium border ${
-                feedback.type === "error"
-                  ? "bg-red-500/10 border-red-500/30 text-red-400"
-                  : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-              }`}
-            >
-              {feedback.message}
-            </div>
-          )}
-
+        <form className="space-y-4" onSubmit={HandleRegistrationOnSubmit}>
           <div className="space-y-1">
             <label className="text-xs font-semibold text-zinc-300">
               Full Name
