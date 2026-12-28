@@ -63,10 +63,6 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Debug Zod resolution
-        run: |
-          pnpm --filter web exec node -p "require.resolve('zod')"
-          pnpm --filter web exec tsc --noEmit --traceResolution 2>&1 | grep -A 20 "Resolving module 'zod'"
 
       - name: Web Typecheck
         run: pnpm --filter web typecheck
