@@ -10,4 +10,11 @@
  */
 export type * from './models/User.js'
 export type * from './models/Session.js'
+export type * from './models/Reservation.js'
+export type * from './models/ToolResource.js'
+export type * from './models/ToolUnit.js'
+export type * from './models/ToolReservation.js'
+export type * from './models/ServiceResource.js'
+export type * from './models/ServiceSlot.js'
+export type * from './models/ServiceReservation.js'
 export type * from './commonInputTypes.js'

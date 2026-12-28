@@ -52,7 +52,14 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Session: 'Session'
+  Session: 'Session',
+  Reservation: 'Reservation',
+  ToolResource: 'ToolResource',
+  ToolUnit: 'ToolUnit',
+  ToolReservation: 'ToolReservation',
+  ServiceResource: 'ServiceResource',
+  ServiceSlot: 'ServiceSlot',
+  ServiceReservation: 'ServiceReservation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -78,7 +85,7 @@ export const UserScalarFieldEnum = {
   name: 'name',
   role: 'role',
   createdAt: 'createdAt',
-  UpdatedAt: 'UpdatedAt'
+  updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -93,6 +100,75 @@ export const SessionScalarFieldEnum = {
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const ReservationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReservationScalarFieldEnum = (typeof ReservationScalarFieldEnum)[keyof typeof ReservationScalarFieldEnum]
+
+
+export const ToolResourceScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type ToolResourceScalarFieldEnum = (typeof ToolResourceScalarFieldEnum)[keyof typeof ToolResourceScalarFieldEnum]
+
+
+export const ToolUnitScalarFieldEnum = {
+  id: 'id',
+  toolResourceId: 'toolResourceId',
+  assetCode: 'assetCode',
+  serialNumber: 'serialNumber',
+  status: 'status'
+} as const
+
+export type ToolUnitScalarFieldEnum = (typeof ToolUnitScalarFieldEnum)[keyof typeof ToolUnitScalarFieldEnum]
+
+
+export const ToolReservationScalarFieldEnum = {
+  reservationId: 'reservationId',
+  toolUnitId: 'toolUnitId',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt'
+} as const
+
+export type ToolReservationScalarFieldEnum = (typeof ToolReservationScalarFieldEnum)[keyof typeof ToolReservationScalarFieldEnum]
+
+
+export const ServiceResourceScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type ServiceResourceScalarFieldEnum = (typeof ServiceResourceScalarFieldEnum)[keyof typeof ServiceResourceScalarFieldEnum]
+
+
+export const ServiceSlotScalarFieldEnum = {
+  id: 'id',
+  serviceResourceId: 'serviceResourceId',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  status: 'status'
+} as const
+
+export type ServiceSlotScalarFieldEnum = (typeof ServiceSlotScalarFieldEnum)[keyof typeof ServiceSlotScalarFieldEnum]
+
+
+export const ServiceReservationScalarFieldEnum = {
+  reservationId: 'reservationId',
+  serviceSlotId: 'serviceSlotId'
+} as const
+
+export type ServiceReservationScalarFieldEnum = (typeof ServiceReservationScalarFieldEnum)[keyof typeof ServiceReservationScalarFieldEnum]
 
 
 export const SortOrder = {

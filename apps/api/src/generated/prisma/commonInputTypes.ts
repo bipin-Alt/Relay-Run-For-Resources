@@ -127,6 +127,57 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type EnumReservationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReservationStatus | Prisma.EnumReservationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReservationStatus[] | Prisma.ListEnumReservationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReservationStatus[] | Prisma.ListEnumReservationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReservationStatusFilter<$PrismaModel> | $Enums.ReservationStatus
+}
+
+export type EnumReservationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReservationStatus | Prisma.EnumReservationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReservationStatus[] | Prisma.ListEnumReservationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReservationStatus[] | Prisma.ListEnumReservationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReservationStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReservationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReservationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReservationStatusFilter<$PrismaModel>
+}
+
+export type EnumToolUnitStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ToolUnitStatus | Prisma.EnumToolUnitStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ToolUnitStatus[] | Prisma.ListEnumToolUnitStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ToolUnitStatus[] | Prisma.ListEnumToolUnitStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumToolUnitStatusFilter<$PrismaModel> | $Enums.ToolUnitStatus
+}
+
+export type EnumToolUnitStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ToolUnitStatus | Prisma.EnumToolUnitStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ToolUnitStatus[] | Prisma.ListEnumToolUnitStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ToolUnitStatus[] | Prisma.ListEnumToolUnitStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumToolUnitStatusWithAggregatesFilter<$PrismaModel> | $Enums.ToolUnitStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumToolUnitStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumToolUnitStatusFilter<$PrismaModel>
+}
+
+export type EnumServiceSlotStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ServiceSlotStatus | Prisma.EnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ServiceSlotStatus[] | Prisma.ListEnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ServiceSlotStatus[] | Prisma.ListEnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumServiceSlotStatusFilter<$PrismaModel> | $Enums.ServiceSlotStatus
+}
+
+export type EnumServiceSlotStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ServiceSlotStatus | Prisma.EnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ServiceSlotStatus[] | Prisma.ListEnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ServiceSlotStatus[] | Prisma.ListEnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumServiceSlotStatusWithAggregatesFilter<$PrismaModel> | $Enums.ServiceSlotStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumServiceSlotStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumServiceSlotStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -251,6 +302,57 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
+}
+
+export type NestedEnumReservationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReservationStatus | Prisma.EnumReservationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReservationStatus[] | Prisma.ListEnumReservationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReservationStatus[] | Prisma.ListEnumReservationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReservationStatusFilter<$PrismaModel> | $Enums.ReservationStatus
+}
+
+export type NestedEnumReservationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReservationStatus | Prisma.EnumReservationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReservationStatus[] | Prisma.ListEnumReservationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReservationStatus[] | Prisma.ListEnumReservationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReservationStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReservationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReservationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReservationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumToolUnitStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ToolUnitStatus | Prisma.EnumToolUnitStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ToolUnitStatus[] | Prisma.ListEnumToolUnitStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ToolUnitStatus[] | Prisma.ListEnumToolUnitStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumToolUnitStatusFilter<$PrismaModel> | $Enums.ToolUnitStatus
+}
+
+export type NestedEnumToolUnitStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ToolUnitStatus | Prisma.EnumToolUnitStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ToolUnitStatus[] | Prisma.ListEnumToolUnitStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ToolUnitStatus[] | Prisma.ListEnumToolUnitStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumToolUnitStatusWithAggregatesFilter<$PrismaModel> | $Enums.ToolUnitStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumToolUnitStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumToolUnitStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumServiceSlotStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ServiceSlotStatus | Prisma.EnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ServiceSlotStatus[] | Prisma.ListEnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ServiceSlotStatus[] | Prisma.ListEnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumServiceSlotStatusFilter<$PrismaModel> | $Enums.ServiceSlotStatus
+}
+
+export type NestedEnumServiceSlotStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ServiceSlotStatus | Prisma.EnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ServiceSlotStatus[] | Prisma.ListEnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ServiceSlotStatus[] | Prisma.ListEnumServiceSlotStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumServiceSlotStatusWithAggregatesFilter<$PrismaModel> | $Enums.ServiceSlotStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumServiceSlotStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumServiceSlotStatusFilter<$PrismaModel>
 }
 
 

@@ -51,3 +51,38 @@ export type User = Prisma.UserModel
  * 
  */
 export type Session = Prisma.SessionModel
+/**
+ * Model Reservation
+ * 
+ */
+export type Reservation = Prisma.ReservationModel
+/**
+ * Model ToolResource
+ * 
+ */
+export type ToolResource = Prisma.ToolResourceModel
+/**
+ * Model ToolUnit
+ * 
+ */
+export type ToolUnit = Prisma.ToolUnitModel
+/**
+ * Model ToolReservation
+ * 
+ */
+export type ToolReservation = Prisma.ToolReservationModel
+/**
+ * Model ServiceResource
+ * 
+ */
+export type ServiceResource = Prisma.ServiceResourceModel
+/**
+ * Model ServiceSlot
+ * 
+ */
+export type ServiceSlot = Prisma.ServiceSlotModel
+/**
+ * Model ServiceReservation
+ * 
+ */
+export type ServiceReservation = Prisma.ServiceReservationModel

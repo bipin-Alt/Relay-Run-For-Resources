@@ -15,3 +15,32 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const ReservationStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  COMPLETED: 'COMPLETED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type ReservationStatus = (typeof ReservationStatus)[keyof typeof ReservationStatus]
+
+
+export const ToolUnitStatus = {
+  ACTIVE: 'ACTIVE',
+  MAINTENANCE: 'MAINTENANCE',
+  RETIRED: 'RETIRED'
+} as const
+
+export type ToolUnitStatus = (typeof ToolUnitStatus)[keyof typeof ToolUnitStatus]
+
+
+export const ServiceSlotStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ServiceSlotStatus = (typeof ServiceSlotStatus)[keyof typeof ServiceSlotStatus]
