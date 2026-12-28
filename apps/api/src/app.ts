@@ -21,7 +21,6 @@ export function createApp(opts: FastifyServerOptions = {}) {
       service: "relay-api",
     };
   });
-
   //Registering the error handler
   app.setErrorHandler(
     (error: FastifyError, request: FastifyRequest, response: FastifyReply) => {
