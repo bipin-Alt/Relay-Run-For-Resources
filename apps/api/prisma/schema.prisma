@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -17,15 +12,36 @@ enum Role {
   ADMIN
 }
 
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  EXPIRED
+}
+
+enum ToolUnitStatus {
+  ACTIVE
+  MAINTENANCE
+  RETIRED
+}
+
+enum ServiceSlotStatus {
+  OPEN
+  CLOSED
+  CANCELLED
+}
+
 model User {
-  id           String    @id @default(uuid())
-  email        String    @unique
+  id           String        @id @default(uuid())
+  email        String        @unique
   passwordHash String?
   name         String?
-  role         Role      @default(USER)
-  session      Session[]
-  createdAt    DateTime  @default(now())
-  UpdatedAt    DateTime  @updatedAt
+  role         Role          @default(USER)
+  sessions     Session[]
+  reservations Reservation[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 }
 
 model Session {
@@ -38,4 +54,78 @@ model Session {
 
   @@index([userId])
   @@index([expiresAt])
+}
+
+model Reservation {
+  id                 String              @id @default(uuid())
+  userId             String
+  user               User                @relation(fields: [userId], references: [id])
+  toolReservation    ToolReservation?
+  serviceReservation ServiceReservation?
+  status             ReservationStatus   @default(PENDING)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+model ToolResource {
+  id          String     @id @default(uuid())
+  name        String     @unique
+  description String
+  toolUnits   ToolUnit[]
+}
+
+model ToolUnit {
+  id               String            @id @default(uuid())
+  toolResourceId   String
+  toolResource     ToolResource      @relation(fields: [toolResourceId], references: [id])
+  toolReservations ToolReservation[]
+  assetCode        String            @unique
+  serialNumber     String?
+  status           ToolUnitStatus    @default(ACTIVE)
+
+  @@index([toolResourceId])
+  @@index([status])
+}
+
+model ToolReservation {
+  reservationId String      @id
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  toolUnitId    String
+  toolUnit      ToolUnit    @relation(fields: [toolUnitId], references: [id])
+  startsAt      DateTime
+  endsAt        DateTime
+
+  @@index([toolUnitId, startsAt, endsAt])
+}
+
+model ServiceResource {
+  id           String        @id @default(uuid())
+  name         String        @unique
+  description  String
+  serviceSlots ServiceSlot[]
+}
+
+model ServiceSlot {
+  id                  String               @id @default(uuid())
+  serviceResourceId   String
+  serviceResource     ServiceResource      @relation(fields: [serviceResourceId], references: [id])
+  startsAt            DateTime
+  endsAt              DateTime
+  status              ServiceSlotStatus    @default(OPEN)
+  serviceReservations ServiceReservation[]
+
+  @@index([serviceResourceId, startsAt])
+  @@index([status])
+}
+
+model ServiceReservation {
+  reservationId String      @id
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  serviceSlotId String
+  serviceSlot   ServiceSlot @relation(fields: [serviceSlotId], references: [id])
+
+  @@index([serviceSlotId])
 }
