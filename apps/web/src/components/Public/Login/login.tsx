@@ -1,62 +1,30 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Zap, ArrowRight, Lock, Mail, Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
+import { HandleLogin } from "@/lib/api/auth";
+import { getDefaultDashboard } from "@/lib/helper/clientRoutes";
+import { useRouter } from "next/navigation";
 
 export default function Login() {
-  const [feedback, setFeedback] = useState<{
-    type: "error" | "success";
-    message: string;
-  } | null>(null);
+  const router = useRouter();
 
-   const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
 
-  async function HandleLogin(e: React.SubmitEvent<HTMLFormElement>) {
+  async function HandleLoginOnSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    setFeedback(null);
+    const form = new FormData(e.currentTarget);
 
-    const form = e.currentTarget;
-
-    try {
-      const formData = new FormData(form);
-
-      const response = await fetch("/api/Auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: formData.get("email"),
-          password: formData.get("password"),
-        }),
-      });
-
-      const data = await response.json();
-      
-      console.log(data);
-      console.log(data.message);
-      
-      if (!response.ok) {
-        setFeedback({
-          type: "error",
-          message: data.message || "Something went wrong. Please try again.",
-        });
-        console.log(data.message);
-        return;
-      }
-
-      setFeedback({
-        type: "success",
-        message: data.message || "Logged in successfully.",
-      });
-      form.reset();
-      console.log(data);
-    } catch (error) {
-      setFeedback({
-        type: "error",
-        message: "Network error. Please try again.",
-      });
-      console.log(error);
-    }
+    const data = {
+      email: form.get("email"),
+      password: form.get("password"),
+    };
+    
+    const userData = await HandleLogin(data);
+    const routerPath  = getDefaultDashboard(userData.user.role);
+    router.push(routerPath);
   }
 
   return (
@@ -124,20 +92,7 @@ export default function Login() {
         </div>
 
         {/* Credentials Form */}
-        <form className="space-y-4" onSubmit={HandleLogin}>
-          {feedback && (
-            <div
-              role="alert"
-              className={`px-4 py-2.5 rounded-xl text-xs font-medium border ${
-                feedback.type === "error"
-                  ? "bg-red-500/10 border-red-500/30 text-red-400"
-                  : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-              }`}
-            >
-              {feedback.message}
-            </div>
-          )}
-
+        <form className="space-y-4" onSubmit={HandleLoginOnSubmit}>
           <div className="space-y-1">
             <label className="text-xs font-semibold text-zinc-300">
               Email Address
@@ -169,7 +124,7 @@ export default function Login() {
               <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
               <input
                 name="password"
-                type={ showPassword? "text":"password"}
+                type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
                 className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
               />
