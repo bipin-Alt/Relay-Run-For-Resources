@@ -1,11 +1,12 @@
 export const addToolResourceSchema = {
     body:{
         type:"object",
-        required:['name', 'description','quantity'],
+        required:['name', 'description','quantity','status'],
         properties :{
             name:{type:"string"},
             description:{type:"string", minLength:1, maxLength:200},
-            quantity:{type:"number"}
+            quantity:{type:"number"},
+            status:{type:"string", enum:["ACTIVE", "MAINTENANCE", "RETIRED"]}
         },
         additionalProperties:false
     },
@@ -13,15 +14,15 @@ export const addToolResourceSchema = {
         201:{
             type:"object",
             properties:{
-                tool:{
+                resource:{
                     type:"object",
                     properties:{
                         id:{type:'string'},
                         name:{type:'string'},
                         description:{type:'string'},
-                        assetCode:{type:'string'},
                     },
                 },
+                quantityAdded:{type:"number"}
             },
         },
     },
